@@ -518,7 +518,10 @@ OPERATE_RET tkl_wifi_set_work_mode(const WF_WK_MD_E mode)
         esp_wifi_stop();
         //esp_bt_controller_disable();
     } else {
-        //esp_wifi_start();
+        if (ESP_OK != esp_wifi_start()) {
+            //ESP_LOGE(DBG_TAG, "%s: call esp_wifi_start failed", __func__);
+            return OPRT_COM_ERROR;
+        }
         //esp_bt_controller_enable();
     }
 
